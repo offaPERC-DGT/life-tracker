@@ -1,0 +1,440 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{padding:1.25rem 0 2.5rem;font-family:var(--font-sans)}
+.header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem}
+.header-title{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.header-date{font-size:13px;color:var(--color-text-tertiary)}
+.nav{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.75rem;overflow-x:auto}
+.nav-btn{font-size:13px;color:var(--color-text-secondary);padding:8px 14px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;margin-bottom:-0.5px;transition:color .15s,border-color .15s}
+.nav-btn:hover{color:var(--color-text-primary)}
+.nav-btn.on{color:var(--color-text-primary);font-weight:500;border-bottom-color:var(--color-text-primary)}
+.sec{display:none}.sec.on{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.875rem 1rem}
+.m-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:5px}
+.m-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.m-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.card-label{font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.card-label i{font-size:15px;color:var(--color-text-tertiary)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row:last-child{border:none}
+.check{width:17px;height:17px;border-radius:4px;border:1px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .12s}
+.check.on{background:var(--color-text-primary);border-color:var(--color-text-primary)}
+.check.on i{color:var(--color-background-primary);font-size:10px}
+.row-text{flex:1;font-size:13px;color:var(--color-text-primary)}
+.row-text.done{text-decoration:line-through;color:var(--color-text-tertiary)}
+.pill{font-size:11px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pill-neutral{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.pill-warn{background:#FAEEDA;color:#633806}
+.pill-danger{background:#FCEBEB;color:#791F1F}
+.pill-ok{background:#EAF3DE;color:#27500A}
+.pill-info{background:#E6F1FB;color:#0C447C}
+.pill-purple{background:#EEEDFE;color:#3C3489}
+.pill-teal{background:#E1F5EE;color:#085041}
+.bar-wrap{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-top:5px}
+.bar{height:100%;border-radius:3px;transition:width .3s}
+.bar-green{background:#639922}.bar-blue{background:#378ADD}.bar-amber{background:#BA7517}.bar-teal{background:#1D9E75}.bar-purple{background:#7F77DD}.bar-coral{background:#D85A30}
+.add-row{display:flex;gap:7px;margin-top:12px}
+.add-row input,.add-row select{font-size:13px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);outline:none}
+.add-row input{flex:1}.add-row input::placeholder{color:var(--color-text-tertiary)}
+.btn{font-size:12px;padding:7px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-solid{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.btn-solid:hover{opacity:.82}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.wk-day{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 4px;text-align:center;cursor:pointer;border:0.5px solid var(--color-border-tertiary);transition:all .12s}
+.wk-day.on{background:var(--color-text-primary);border-color:var(--color-text-primary)}
+.wk-day.on .wd{color:var(--color-background-primary)}
+.wk-day.on .ws{color:var(--color-background-secondary)}
+.wd{font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.ws{font-size:9px;color:var(--color-text-tertiary);margin-top:2px}
+.sleep-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sleep-row:last-child{border:none}
+.sleep-meta{font-size:12px;color:var(--color-text-secondary);min-width:110px}
+.sleep-bar-wrap{flex:1;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.sleep-bar{height:100%;border-radius:3px}
+.sleep-hrs{font-size:12px;color:var(--color-text-secondary);min-width:32px;text-align:right}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+.dot{width:12px;height:12px;border-radius:2px;background:var(--color-background-secondary)}
+.dot.on{background:var(--color-text-primary)}
+.goal-row{padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.goal-row:last-child{border:none}
+.goal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.goal-name{font-size:13px;color:var(--color-text-primary)}
+.goal-pct{font-size:12px;color:var(--color-text-secondary)}
+.tx-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tx-row:last-child{border:none}
+.tx-name{font-size:13px;color:var(--color-text-primary)}
+.tx-cat{font-size:11px;color:var(--color-text-tertiary)}
+.tx-amt{font-size:13px;font-weight:500}
+.tx-pos{color:#27500A}.tx-neg{color:#791F1F}
+</style>
+
+<h2 class="sr-only">Clean life tracker with tabs for overview, school, tasks, fitness, finance, goals, and sleep.</h2>
+
+<div class="wrap">
+  <div class="header">
+    <span class="header-title">Life tracker</span>
+    <span class="header-date" id="hDate"></span>
+  </div>
+
+  <nav class="nav" aria-label="Sections">
+    <button class="nav-btn on" data-s="overview">Overview</button>
+    <button class="nav-btn" data-s="school">School</button>
+    <button class="nav-btn" data-s="tasks">Tasks</button>
+    <button class="nav-btn" data-s="fitness">Fitness</button>
+    <button class="nav-btn" data-s="finance">Finance</button>
+    <button class="nav-btn" data-s="goals">Goals</button>
+    <button class="nav-btn" data-s="sleep">Sleep</button>
+  </nav>
+
+  <div id="sec-overview" class="sec on"></div>
+  <div id="sec-school" class="sec"></div>
+  <div id="sec-tasks" class="sec"></div>
+  <div id="sec-fitness" class="sec"></div>
+  <div id="sec-finance" class="sec"></div>
+  <div id="sec-goals" class="sec"></div>
+  <div id="sec-sleep" class="sec"></div>
+</div>
+
+<script>
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now=new Date();
+document.getElementById('hDate').textContent=DAY[now.getDay()]+', '+MON[now.getMonth()]+' '+now.getDate();
+
+let D={};
+function load(){try{const r=localStorage.getItem('lt2');if(r)D=JSON.parse(r);}catch(e){}}
+function save(){try{localStorage.setItem('lt2',JSON.stringify(D));}catch(e){}}
+function def(k,v){if(D[k]===undefined)D[k]=v;}
+load();
+def('tasks',[
+  {t:'Morning routine',p:'high',done:false},
+  {t:'Review class notes',p:'normal',done:false},
+  {t:'30-minute walk',p:'normal',done:true}
+]);
+def('habits',[
+  {name:'Exercise',streak:5,done:true},
+  {name:'Read 20 min',streak:3,done:false},
+  {name:'Meditate',streak:12,done:true},
+  {name:'No screens before bed',streak:2,done:false}
+]);
+def('assignments',[
+  {name:'Math Chapter 5 HW',due:'Tomorrow',subject:'Math',done:false},
+  {name:'Essay draft',due:'Friday',subject:'English',done:false},
+  {name:'Lab report',due:'Next week',subject:'Science',done:true}
+]);
+def('grades',[
+  {subject:'Math',grade:88},
+  {subject:'English',grade:92},
+  {subject:'Science',grade:85},
+  {subject:'History',grade:90}
+]);
+def('workouts',[false,true,true,false,true,false,false]);
+def('water',3);
+def('transactions',[
+  {name:'Groceries',amt:45.50,type:'expense',cat:'Food'},
+  {name:'Part-time pay',amt:320,type:'income',cat:'Income'},
+  {name:'Netflix',amt:15.99,type:'expense',cat:'Entertainment'},
+  {name:'Transit pass',amt:128,type:'expense',cat:'Transport'}
+]);
+def('goals',[
+  {name:'Get into university',pct:60},
+  {name:'Run a 5K',pct:75},
+  {name:'Save $5,000',pct:40},
+  {name:'Learn guitar',pct:25}
+]);
+def('sleepLog',[
+  {bed:'23:00',wake:'06:45',q:4},
+  {bed:'00:00',wake:'07:00',q:3},
+  {bed:'22:30',wake:'06:30',q:5},
+  {bed:'23:30',wake:'07:30',q:4},
+  {bed:'01:00',wake:'08:00',q:2}
+]);
+save();
+
+function pBar(pct,cls){return`<div class="bar-wrap"><div class="bar ${cls}" style="width:${pct}%"></div></div>`;}
+function sleepH(e){const b=e.bed.split(':').map(Number),w=e.wake.split(':').map(Number);let m=(w[0]*60+w[1])-(b[0]*60+b[1]);if(m<0)m+=1440;return m/60;}
+function qColor(q){return['','#E24B4A','#D85A30','#BA7517','#378ADD','#1D9E75'][q]||'#888';}
+function barColor(pct){if(pct>=80)return'bar-green';if(pct>=60)return'bar-blue';if(pct>=40)return'bar-amber';return'bar-coral';}
+
+function renderOverview(){
+  const td=D.tasks.filter(t=>t.done).length,tt=D.tasks.length;
+  const ag=D.grades.length?Math.round(D.grades.reduce((a,g)=>a+g.grade,0)/D.grades.length):0;
+  const wc=D.workouts.filter(Boolean).length;
+  const sl=D.sleepLog.length?sleepH(D.sleepLog[D.sleepLog.length-1]):0;
+  const bal=D.transactions.reduce((a,t)=>t.type==='income'?a+t.amt:a-t.amt,0);
+  const gp=D.goals.length?Math.round(D.goals.reduce((a,g)=>a+g.pct,0)/D.goals.length):0;
+
+  const pending=[
+    ...D.tasks.filter(t=>!t.done).map(t=>`<div class="row" style="padding:7px 0"><i class="ti ti-circle" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span class="row-text">${t.t}</span><span class="pill pill-neutral">task</span></div>`),
+    ...D.assignments.filter(a=>!a.done).map(a=>`<div class="row" style="padding:7px 0"><i class="ti ti-circle" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span class="row-text">${a.name}</span><span class="pill pill-warn">${a.due}</span></div>`)
+  ].slice(0,6).join('')||'<div style="font-size:13px;color:var(--color-text-tertiary);padding:8px 0">Nothing pending — you\'re all caught up.</div>';
+
+  document.getElementById('sec-overview').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Tasks done</div><div class="m-val">${td}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">/${tt}</span></div></div>
+      <div class="metric"><div class="m-label">Avg grade</div><div class="m-val">${ag}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">%</span></div></div>
+      <div class="metric"><div class="m-label">Workouts</div><div class="m-val">${wc}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">/7</span></div></div>
+      <div class="metric"><div class="m-label">Sleep</div><div class="m-val">${sl.toFixed(1)}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">h</span></div></div>
+      <div class="metric"><div class="m-label">Balance</div><div class="m-val" style="color:${bal>=0?'#27500A':'#791F1F'}">${bal>=0?'+':''}$${Math.abs(bal).toFixed(0)}</div></div>
+      <div class="metric"><div class="m-label">Goals avg</div><div class="m-val">${gp}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">%</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-list" aria-hidden="true"></i>What's pending</span></div>
+      ${pending}
+    </div>`;
+}
+
+function renderSchool(){
+  const done=D.assignments.filter(a=>a.done).length;
+  const avg=D.grades.length?Math.round(D.grades.reduce((a,g)=>a+g.grade,0)/D.grades.length):0;
+  const dueMap={Tomorrow:'pill-danger',Friday:'pill-warn'};
+
+  document.getElementById('sec-school').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Avg grade</div><div class="m-val">${avg}%</div></div>
+      <div class="metric"><div class="m-label">Assignments</div><div class="m-val">${done}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">/${D.assignments.length} done</span></div></div>
+      <div class="metric"><div class="m-label">Subjects</div><div class="m-val">${D.grades.length}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label"><i class="ti ti-notebook" aria-hidden="true"></i>Assignments</span>
+        <button class="btn" onclick="addAssignment()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+      </div>
+      ${D.assignments.map((a,i)=>`
+        <div class="row">
+          <div class="check ${a.done?'on':''}" onclick="togAssign(${i})">${a.done?'<i class="ti ti-check" aria-hidden="true"></i>':''}</div>
+          <div style="flex:1"><div class="row-text ${a.done?'done':''}">${a.name}</div><div style="font-size:11px;color:var(--color-text-tertiary)">${a.subject}</div></div>
+          <span class="pill ${dueMap[a.due]||'pill-neutral'}">${a.due}</span>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label"><i class="ti ti-chart-bar" aria-hidden="true"></i>Grades</span>
+        <button class="btn" onclick="addGrade()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+      </div>
+      ${D.grades.map(g=>`
+        <div style="padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px;color:var(--color-text-primary)">${g.subject}</span><span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${g.grade}%</span></div>
+          ${pBar(g.grade,barColor(g.grade))}
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderTasks(){
+  const done=D.tasks.filter(t=>t.done).length;
+  const pm={high:'pill-danger',normal:'pill-neutral',low:'pill-teal'};
+  document.getElementById('sec-tasks').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Completed</div><div class="m-val">${done}/${D.tasks.length}</div></div>
+      <div class="metric"><div class="m-label">Remaining</div><div class="m-val">${D.tasks.length-done}</div></div>
+      <div class="metric"><div class="m-label">Progress</div><div class="m-val">${D.tasks.length?Math.round(done/D.tasks.length*100):0}%</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-checklist" aria-hidden="true"></i>Today's tasks</span></div>
+      ${D.tasks.map((t,i)=>`
+        <div class="row">
+          <div class="check ${t.done?'on':''}" onclick="togTask(${i})">${t.done?'<i class="ti ti-check" aria-hidden="true"></i>':''}</div>
+          <span class="row-text ${t.done?'done':''}">${t.t}</span>
+          <span class="pill ${pm[t.p]}">${t.p}</span>
+          <i class="ti ti-x" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary);cursor:pointer;margin-left:6px" onclick="delTask(${i})"></i>
+        </div>`).join('')}
+      <div class="add-row">
+        <input id="tIn" placeholder="New task..." onkeydown="if(event.key==='Enter')addTask()">
+        <select id="tPri"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select>
+        <button class="btn btn-solid" onclick="addTask()">Add</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-repeat" aria-hidden="true"></i>Habits</span></div>
+      ${D.habits.map((h,i)=>`
+        <div class="row">
+          <div class="check ${h.done?'on':''}" onclick="togHabit(${i})">${h.done?'<i class="ti ti-check" aria-hidden="true"></i>':''}</div>
+          <div style="flex:1">
+            <div class="row-text">${h.name}</div>
+            <div class="dots">${Array.from({length:Math.min(h.streak,14)},()=>`<div class="dot on"></div>`).join('')}${Array.from({length:Math.max(0,14-h.streak)},()=>`<div class="dot"></div>`).join('')}</div>
+          </div>
+          <span class="pill pill-neutral">${h.streak}d streak</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderFitness(){
+  const wc=D.workouts.filter(Boolean).length;
+  document.getElementById('sec-fitness').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Workouts this week</div><div class="m-val">${wc}/7</div></div>
+      <div class="metric"><div class="m-label">Water today</div><div class="m-val">${D.water}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">/8</span></div></div>
+      <div class="metric"><div class="m-label">Est. cals burned</div><div class="m-val">${wc*350}</div><div class="m-sub">this week</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-calendar-week" aria-hidden="true"></i>Weekly workouts</span><span style="font-size:12px;color:var(--color-text-tertiary)">tap to toggle</span></div>
+      <div class="wk-grid">${D.workouts.map((w,i)=>`
+        <div class="wk-day ${w?'on':''}" onclick="togWorkout(${i})">
+          <div class="wd">${DAY[i]}</div>
+          <div class="ws">${w?'done':'rest'}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <div class="card-top"><span class="card-label"><i class="ti ti-droplet" aria-hidden="true"></i>Hydration</span></div>
+        <div style="text-align:center;padding:.25rem 0">
+          <div style="font-size:32px;font-weight:500;color:var(--color-text-primary)">${D.water}</div>
+          <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:10px">glasses today</div>
+          ${pBar(Math.min(D.water/8*100,100),'bar-blue')}
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+            <button class="btn" onclick="chWater(-1)" style="padding:6px 14px"><i class="ti ti-minus" aria-hidden="true"></i></button>
+            <button class="btn btn-solid" onclick="chWater(1)" style="padding:6px 14px"><i class="ti ti-plus" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-label"><i class="ti ti-barbell" aria-hidden="true"></i>Log workout</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input id="wType" placeholder="Type (e.g. Run, Upper body...)" style="font-size:12px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary)">
+          <button class="btn btn-solid" onclick="logWorkout()" style="width:100%">Mark today done</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFinance(){
+  const inc=D.transactions.filter(t=>t.type==='income').reduce((a,t)=>a+t.amt,0);
+  const exp=D.transactions.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amt,0);
+  const bal=inc-exp;
+  const cats={};D.transactions.filter(t=>t.type==='expense').forEach(t=>{cats[t.cat]=(cats[t.cat]||0)+t.amt;});
+  const barCls=['bar-blue','bar-teal','bar-amber','bar-purple','bar-coral'];
+
+  document.getElementById('sec-finance').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Income</div><div class="m-val" style="color:#27500A">$${inc.toFixed(0)}</div></div>
+      <div class="metric"><div class="m-label">Expenses</div><div class="m-val" style="color:#791F1F">$${exp.toFixed(0)}</div></div>
+      <div class="metric"><div class="m-label">Balance</div><div class="m-val" style="color:${bal>=0?'#27500A':'#791F1F'}">${bal>=0?'+':''}$${Math.abs(bal).toFixed(0)}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label"><i class="ti ti-receipt" aria-hidden="true"></i>Transactions</span>
+        <button class="btn" onclick="showTxForm()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+      </div>
+      <div id="txForm" style="display:none;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;margin-bottom:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input id="txN" placeholder="Description" style="flex:2;min-width:100px;font-size:12px;padding:6px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)">
+          <input id="txA" type="number" placeholder="$0.00" style="width:80px;font-size:12px;padding:6px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)">
+          <select id="txT" style="font-size:12px;padding:6px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)"><option value="expense">Expense</option><option value="income">Income</option></select>
+          <select id="txC" style="font-size:12px;padding:6px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)"><option>Food</option><option>Transport</option><option>Entertainment</option><option>Health</option><option>Shopping</option><option>Education</option><option>Income</option><option>Other</option></select>
+          <button class="btn btn-solid" onclick="addTx()" style="font-size:12px;padding:6px 12px">Save</button>
+        </div>
+      </div>
+      ${D.transactions.slice().reverse().map(t=>`
+        <div class="tx-row">
+          <div><div class="tx-name">${t.name}</div><div class="tx-cat">${t.cat}</div></div>
+          <span class="tx-amt ${t.type==='income'?'tx-pos':'tx-neg'}">${t.type==='income'?'+':'-'}$${t.amt.toFixed(2)}</span>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-chart-pie" aria-hidden="true"></i>Spending by category</span></div>
+      ${Object.entries(cats).map(([c,a],i)=>`
+        <div style="padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:12px;color:var(--color-text-secondary)">${c}</span><span style="font-size:12px;color:var(--color-text-primary)">$${a.toFixed(0)}</span></div>
+          ${pBar(Math.round(a/exp*100),barCls[i%barCls.length])}
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderGoals(){
+  const gBarCls=['bar-blue','bar-green','bar-amber','bar-purple','bar-teal','bar-coral'];
+  document.getElementById('sec-goals').innerHTML=`
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label"><i class="ti ti-target" aria-hidden="true"></i>Goals</span>
+        <button class="btn" onclick="addGoal()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+      </div>
+      ${D.goals.map((g,i)=>`
+        <div class="goal-row">
+          <div class="goal-top">
+            <span class="goal-name">${g.name}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="goal-pct">${g.pct}%</span>
+              <input type="range" min="0" max="100" step="1" value="${g.pct}" style="width:80px" oninput="updGoal(${i},this.value)">
+            </div>
+          </div>
+          ${pBar(g.pct,gBarCls[i%gBarCls.length])}
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-award" aria-hidden="true"></i>Milestones</span></div>
+      <div class="row"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:16px;color:var(--color-text-tertiary)"></i><span class="row-text">Completed semester 1</span><span class="pill pill-neutral">Dec 2024</span></div>
+      <div class="row"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:16px;color:var(--color-text-tertiary)"></i><span class="row-text">Hit 10-day workout streak</span><span class="pill pill-neutral">Jan 2025</span></div>
+      <div class="row"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:16px;color:var(--color-text-tertiary)"></i><span class="row-text">First $1,000 saved</span><span class="pill pill-neutral">Feb 2025</span></div>
+    </div>`;
+}
+
+function renderSleep(){
+  const recent=D.sleepLog.slice(-7);
+  const avg=recent.length?(recent.reduce((a,e)=>a+sleepH(e),0)/recent.length):0;
+  const last=D.sleepLog.length?sleepH(D.sleepLog[D.sleepLog.length-1]):0;
+  const qLabels=['','Terrible','Poor','Okay','Good','Excellent'];
+
+  document.getElementById('sec-sleep').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="m-label">Last night</div><div class="m-val">${last.toFixed(1)}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">h</span></div></div>
+      <div class="metric"><div class="m-label">7-day avg</div><div class="m-val">${avg.toFixed(1)}<span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">h</span></div></div>
+      <div class="metric"><div class="m-label">Entries logged</div><div class="m-val">${D.sleepLog.length}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-bed" aria-hidden="true"></i>Log sleep</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div><div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Bedtime</div><input type="time" id="sBed" value="23:00" style="font-size:13px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary)"></div>
+        <div><div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Wake up</div><input type="time" id="sWake" value="07:00" style="font-size:13px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary)"></div>
+        <div><div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Quality</div><select id="sQ" style="font-size:13px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary)"><option value="5">Excellent</option><option value="4">Good</option><option value="3" selected>Okay</option><option value="2">Poor</option><option value="1">Terrible</option></select></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-solid" onclick="logSleep()">Log night</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label"><i class="ti ti-chart-line" aria-hidden="true"></i>Sleep history</span></div>
+      ${D.sleepLog.slice(-7).map(e=>`
+        <div class="sleep-row">
+          <span class="sleep-meta">${e.bed} → ${e.wake}</span>
+          <div class="sleep-bar-wrap"><div class="sleep-bar" style="width:${Math.min(sleepH(e)/10*100,100).toFixed(0)}%;background:${qColor(e.q)}"></div></div>
+          <span class="sleep-hrs" style="color:${qColor(e.q)}">${sleepH(e).toFixed(1)}h</span>
+          <span class="pill pill-neutral" style="min-width:52px;text-align:center">${qLabels[e.q]}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderAll(){renderOverview();renderSchool();renderTasks();renderFitness();renderFinance();renderGoals();renderSleep();}
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('sec-'+b.dataset.s).classList.add('on');
+}));
+
+function togTask(i){D.tasks[i].done=!D.tasks[i].done;save();renderTasks();renderOverview();}
+function delTask(i){D.tasks.splice(i,1);save();renderTasks();renderOverview();}
+function addTask(){const v=document.getElementById('tIn').value.trim();if(!v)return;D.tasks.push({t:v,p:document.getElementById('tPri').value,done:false});save();document.getElementById('tIn').value='';renderTasks();renderOverview();}
+function togHabit(i){D.habits[i].done=!D.habits[i].done;D.habits[i].streak+=D.habits[i].done?1:-1;if(D.habits[i].streak<0)D.habits[i].streak=0;save();renderTasks();}
+function togAssign(i){D.assignments[i].done=!D.assignments[i].done;save();renderSchool();renderOverview();}
+function addAssignment(){const n=prompt('Assignment name:');if(!n)return;const s=prompt('Subject:');const d=prompt('Due:');D.assignments.push({name:n,subject:s||'',due:d||'TBD',done:false});save();renderSchool();}
+function addGrade(){const s=prompt('Subject:');if(!s)return;const g=parseInt(prompt('Grade (%):'));if(isNaN(g))return;const idx=D.grades.findIndex(x=>x.subject===s);if(idx>=0)D.grades[idx].grade=g;else D.grades.push({subject:s,grade:g});save();renderSchool();renderOverview();}
+function togWorkout(i){D.workouts[i]=!D.workouts[i];save();renderFitness();renderOverview();}
+function logWorkout(){const t=document.getElementById('wType').value.trim();if(!t)return;D.workouts[now.getDay()]=true;save();document.getElementById('wType').value='';renderFitness();renderOverview();}
+function chWater(d){D.water=Math.max(0,D.water+d);save();renderFitness();}
+function showTxForm(){const f=document.getElementById('txForm');f.style.display=f.style.display==='none'?'block':'none';}
+function addTx(){const n=document.getElementById('txN').value.trim(),a=parseFloat(document.getElementById('txA').value);if(!n||isNaN(a))return;D.transactions.push({name:n,amt:a,type:document.getElementById('txT').value,cat:document.getElementById('txC').value});save();document.getElementById('txN').value='';document.getElementById('txA').value='';document.getElementById('txForm').style.display='none';renderFinance();renderOverview();}
+function updGoal(i,v){D.goals[i].pct=parseInt(v);save();renderGoals();renderOverview();}
+function addGoal(){const n=prompt('Goal name:');if(!n)return;D.goals.push({name:n,pct:0});save();renderGoals();}
+function logSleep(){const bed=document.getElementById('sBed').value,wake=document.getElementById('sWake').value,q=parseInt(document.getElementById('sQ').value);D.sleepLog.push({bed,wake,q});if(D.sleepLog.length>30)D.sleepLog.shift();save();renderSleep();renderOverview();}
+
+renderAll();
+</script>
